@@ -5,9 +5,9 @@ import { MeetingClient } from '../../src/index';
 
 // Token giả định từ server
 const token: string =
-  'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ0dWFubnQyMDU5MUBnbWFpbC5jb20iLCJleHAiOjE4NTg1OTg3OTI1Mzd9.k2cnhjC7TpZms9pJA0Nv2FGXrh1uV-avTSzGK3SpcpGcDrHVna8ytXINtA2cJ2cwMfuyqjwEuG91V_h3GwXldoFsvDqNGLWKwF6-gaGznV75vufrt-1VdhoUu4GvEiPFHU9dYrIlwYZpcFaa38AVIPb9mPX44do702e3Ni64xCZB-2d4JMQRRD0xsL9NWy3akkdX2POzyE_NW8ulAmsjLY_Nph0BPf2bl-XAOCC-azZET2lQ9ejb8MyMbFBz9QYR9PeilNBcBP_uWeq8DauqcSmvgYqjXhD44d55vY6IuRZm1qMRIvCDc8nHFvIsaKAVpGNr6D6n_6EnByyheWueRQ';
+  'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ0dWFubnQyMDU5MUBnbWFpbC5jb20iLCJleHAiOjE4NTg1MjcxMDQwNTd9.VKFRWYUAf_1JVk_sQiPvF2aEL_I7c3V9hb0mVaT6b9jh-VQNBADakPmAsSWH4MmvvsIPWNevoeDQD3Yy3PVAGkNvj8MncaYW1ichpUkJ9DIgY2yX_83PX4x6mQAT6g4XDc6rtHbbkkkNgWXleF46Iok7UBkMB-jEVCwnNRQuh7rSISHxdgf1tC7TwLZRztP0dnknUkhdkH4yHgeRyIvZ2wiZZgxvrFMElF42436_cQil3npP9sAnkd_AFG2C4iVNDKnkoX80LRSM_iNwjTc6ye08jKKmQOC43E-L7fs0cXN5F6P2tUw27M7-dxh-auqPtX3sOsbPSGpwlU6pXtcypQ';
 
-const baseUrl = 'https://stream-gate.bandia.vn'; // URL API của Ermis
+const baseUrl = 'https://daibo.ermis.network:9999/meeting/rooms'; // URL API của Ermis
 
 // Init client
 const client = new MeetingClient(token, baseUrl);

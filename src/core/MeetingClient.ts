@@ -35,7 +35,7 @@ export class MeetingClient extends EventEmitter {
     super();
     this.token = token;
     this.baseUrl = baseUrl;
-    this.baseUrlWebTP = 'https://hoangbim.bandia.vn:4433/stream-gate/meeting/wt';
+    this.baseUrlWebTP = 'https://daibo.ermis.network:4455/meeting/wt';
     // this.connection = new Connection(token);
     // this.participants = new ParticipantManager();
     // this.audio = new AudioManager();
@@ -47,7 +47,7 @@ export class MeetingClient extends EventEmitter {
    * Tạo phòng meeting mới
    */
   async createRoom(roomName: string): Promise<RoomInfo> {
-    const url = this.baseUrl + '/stream-gate/rooms';
+    const url = this.baseUrl;
 
     const response = await fetch(url, {
       method: 'POST',
@@ -88,7 +88,7 @@ export class MeetingClient extends EventEmitter {
       throw new Error('No room_code specified. Please call createRoom() or pass room_code.');
     }
 
-    const url = this.baseUrl + '/stream-gate/rooms/join';
+    const url = this.baseUrl + '/join';
     const response = await fetch(url, {
       method: 'POST',
       headers: {
@@ -120,7 +120,7 @@ export class MeetingClient extends EventEmitter {
    * Lấy thông tin phòng và thành viên theo id
    */
   async getRoomById(roomId: string): Promise<GetRoomByIdResponse> {
-    const url = `${this.baseUrl}/stream-gate/rooms/${roomId}`;
+    const url = `${this.baseUrl}/${roomId}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {

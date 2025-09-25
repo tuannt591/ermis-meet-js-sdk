@@ -8,7 +8,8 @@ dns.setDefaultResultOrder('verbatim');
 
 export default defineConfig({
   server: {
-    port: 8080,
+    allowedHosts: ['tuanmua.bandia.vn'],
+    port: 3001,
     open: true,
     fs: {
       strict: false,
