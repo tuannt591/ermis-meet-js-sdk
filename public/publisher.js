@@ -277,12 +277,27 @@ export class Publisher {
     console.log("WebTransport bidirectional stream established");
     this.onStatusUpdate("WebTransport connection established");
 
-    setInterval(() => {
+    // Setup worker to send periodic ping instead of setInterval
+    const workerInterval = new Worker("polyfills/intervalWorker.js");
+    workerInterval.postMessage({ interval: 500 });
+    let lastPingTime = Date.now();
+
+    workerInterval.onmessage = (e) => {
       const ping = new TextEncoder().encode("ping");
       if (this.isChannelOpen && this.webtransportWriter) {
         this.sendOverWebTransportStream(ping);
       }
-    }, 500);
+      if (Date.now() - lastPingTime > 700) {
+        console.warn("Ping delay detected, connection may be unstable");
+      }
+      lastPingTime = Date.now();
+    };
+    // setInterval(() => {
+    //   const ping = new TextEncoder().encode("ping");
+    //   if (this.isChannelOpen && this.webtransportWriter) {
+    //     this.sendOverWebTransportStream(ping);
+    //   }
+    // }, 500);
 
     (async () => {
       try {
